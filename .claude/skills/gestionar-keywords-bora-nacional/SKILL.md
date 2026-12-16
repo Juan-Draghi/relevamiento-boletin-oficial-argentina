@@ -52,7 +52,9 @@ python .claude/skills/gestionar-keywords-bora-nacional/scripts/manage_keyword.py
    `relevamiento_boletin_oficial_caba`. En ese caso corresponde el skill
    `ajustar-keywords-bo-caba`.
 4. Si `desktop_app/keywords.json` tiene cambios sin registrar en el log,
-   detenerse e informar antes de operar.
+   detenerse e informar antes de operar. Los cambios ya registrados y
+   todavia sin commit (por ejemplo, de una operacion anterior de la misma
+   sesion) son trabajo aprobado: se conservan.
 
 ## Reunir la evidencia
 
@@ -159,6 +161,11 @@ resto de las entradas, conserva UTF-8 y el formato `{"keywords": [...]}` y
 anexa una entrada a `docs/seguimiento/log_cambios.md`. Si una validacion
 falla, no modifica nada.
 
+Antes de ejecutar el subcomando, copiar `desktop_app/keywords.json` y
+`docs/seguimiento/log_cambios.md` a una carpeta de resguardo de esta
+operacion, fuera del repositorio (por ejemplo, el scratchpad de la sesion).
+Es el punto al que se vuelve si algo falla despues.
+
 Alta:
 
 ```powershell
@@ -229,10 +236,12 @@ git status --short
 ```
 
 Revisar el diff de `desktop_app/keywords.json` y
-`docs/seguimiento/log_cambios.md`. Si una validacion posterior falla, revertir
-ambos archivos con `git checkout --` (es seguro porque se confirmo que no
-tenian cambios previos) e informar. No dejar la configuracion modificada sin
-su registro.
+`docs/seguimiento/log_cambios.md`. Si una validacion posterior falla,
+restaurar ambos archivos desde el resguardo de esta operacion, comprobar que
+quedaron identicos a el e informar. No usar `git checkout --` ni
+`git restore` sobre esos archivos: borrarian tambien los cambios aprobados
+que todavia no tienen commit. No dejar la configuracion modificada sin su
+registro.
 
 Informar la operacion, el valor anterior y el nuevo, las pruebas, el estado de
 la copia del ejecutable y el riesgo residual. No hacer commit, push ni PR sin
