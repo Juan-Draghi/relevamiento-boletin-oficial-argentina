@@ -276,3 +276,18 @@ configuracion del proyecto. Las decisiones de arquitectura se desarrollan en
 - Evidencia: Pedido y descripcion de la norma aportados por la persona usuaria; ejemplo representativo 'Norma NAG-200 (GN-GL)' (sin ejemplar real del Boletin Oficial). Se uso (?!\d) para no detectar NAG-2000.
 - Validacion: 4 caso(s) positivo(s) y 2 caso(s) negativo(s) superados; regex compilado.
 - ADR: no corresponde; se aplica ADR-0005.
+
+## 2026-12-16 - Recuperacion segura ante fallos en el skill de keywords
+
+- Tipo: cambio de procedimiento.
+- Cambio: si una validacion posterior falla, `gestionar-keywords-bora-nacional`
+  restaura `desktop_app/keywords.json` y `docs/seguimiento/log_cambios.md`
+  desde un resguardo tomado antes de la operacion, en lugar de usar
+  `git checkout --`, que descartaba tambien cambios aprobados y registrados
+  aun sin commit.
+- Origen: auditoria de instrucciones de Claude Code del 2026-12-16
+  (hallazgo CC-01).
+- Validacion registrada: revision del texto y
+  `python -m unittest discover -s tests`; prueba de comportamiento pendiente
+  para el cierre de la auditoria.
+- ADR: no corresponde; ajusta el procedimiento previsto en ADR-0005.
