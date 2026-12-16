@@ -20,7 +20,7 @@ Colab se conserva solamente como antecedente.
 - Log de cambios: [`docs/seguimiento/log_cambios.md`](docs/seguimiento/log_cambios.md)
 - Decisiones de arquitectura: [`docs/adr/`](docs/adr/)
 - Skill de keywords: [`.claude/skills/gestionar-keywords-bora-nacional/`](.claude/skills/gestionar-keywords-bora-nacional/)
-- Instrucciones para agentes: [`AGENTS.md`](AGENTS.md) (Claude Code las incorpora mediante [`CLAUDE.md`](CLAUDE.md))
+- Instrucciones para Claude Code: [`CLAUDE.md`](CLAUDE.md)
 
 ## Que hace la herramienta
 
@@ -152,7 +152,6 @@ documentan como ADR en `docs/adr/`. El indice y los estados estan en
 |-- install_desktop.bat
 |-- run_desktop.bat
 |-- stop_desktop.bat
-|-- AGENTS.md
 |-- CLAUDE.md
 `-- README.md
 ```

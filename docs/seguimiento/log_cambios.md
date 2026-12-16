@@ -291,3 +291,17 @@ configuracion del proyecto. Las decisiones de arquitectura se desarrollan en
   `python -m unittest discover -s tests`; prueba de comportamiento pendiente
   para el cierre de la auditoria.
 - ADR: no corresponde; ajusta el procedimiento previsto en ADR-0005.
+
+## 2026-12-16 - Instrucciones unificadas en CLAUDE.md
+
+- Tipo: cambio de documentacion de instrucciones.
+- Cambio: el contenido de `AGENTS.md` pasa a `CLAUDE.md`, que deja de ser un
+  import y queda como unica fuente de instrucciones para Claude Code. Se
+  actualizan las referencias en `README.md` y en la skill
+  `gestionar-keywords-bora-nacional`, y se elimina su `agents/openai.yaml`,
+  metadato de Codex que Claude Code no usa.
+- Origen: auditoria de instrucciones de Claude Code del 2026-12-16
+  (hallazgo CC-04).
+- Validacion registrada: revision del texto, `git diff --check` y
+  `python -m unittest discover -s tests`.
+- ADR: no corresponde; no cambia el comportamiento de la aplicacion.

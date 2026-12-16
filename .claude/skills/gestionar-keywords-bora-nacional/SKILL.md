@@ -41,8 +41,7 @@ python .claude/skills/gestionar-keywords-bora-nacional/scripts/manage_keyword.py
 
 ## Confirmar el proyecto
 
-1. Leer las instrucciones del proyecto (`AGENTS.md`, incorporado por
-   `CLAUDE.md`) y ejecutar `git status --short`.
+1. Leer las instrucciones del proyecto (`CLAUDE.md`) y ejecutar `git status --short`.
 2. Confirmar que existen:
    - `desktop_app/keywords.json`;
    - `desktop_app/search_core.py`;
